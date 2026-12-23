@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAAM · Salle de force à Ouagadougou</title>
+<meta name="description" content="NAAM, salle de force et de musculation à Ouagadougou. Force, musculation, conditioning et coaching privé.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0A0A0A; --charbon:#141414; --acier:#262626;
+  --os:#EDE8E0; --cendre:#8C877F; --gris:#B5B0A8;
+  --laterite:#FF4F1F; --laterite-hover:#C23A12;
+  --pad:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:var(--os);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+
+/* Type */
+.d{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;font-weight:900;line-height:.88}
+.lbl{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.accent{color:var(--laterite)}
+.muted{color:var(--gris)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;text-decoration:none;font-size:12px;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--laterite);color:var(--noir)}
+.btn-primary:hover{background:var(--laterite-hover);color:var(--noir)}
+.btn-ghost{border:1px solid rgba(237,232,224,.5);color:var(--os)}
+.btn-ghost:hover{border-color:var(--laterite);color:var(--laterite)}
+.btn-dark{background:var(--noir);color:var(--os)}
+.btn-dark:hover{color:var(--laterite)}
+:focus-visible{outline:2px solid var(--laterite);outline-offset:3px}
+
+/* Header */
+.header{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;background:var(--noir)}
+.header .logo img{height:28px;width:auto}
+.nav{display:none}
+.menu-btn{height:44px;padding:0 4px 0 12px;background:none;border:0;color:var(--os);display:flex;align-items:center;gap:10px;cursor:pointer}
+.menu-btn svg{stroke:var(--laterite)}
+.header-cta{display:none}
+.mobile-nav{position:fixed;inset:64px 0 auto 0;z-index:49;background:var(--noir);padding:8px var(--pad) 28px;display:none;flex-direction:column;border-bottom:1px solid var(--acier)}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:16px 0;border-top:1px solid var(--acier);text-decoration:none;font-size:30px}
+.mobile-nav .btn{margin-top:16px;font-size:30px;font-family:'Archivo',sans-serif}
+
+/* Scenes: photo background fading into black */
+.scene{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.scene > .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene > .fade{position:absolute;inset:0;pointer-events:none}
+.scene > .content{position:relative;padding:0 var(--pad) 64px}
+
+/* Hero */
+.hero{min-height:max(100svh,760px)}
+.hero .bg{object-position:15% 50%}
+.hero .fade{background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,0) 14%,rgba(10,10,10,0) 48%,rgba(10,10,10,.6) 68%,#0A0A0A 94%)}
+.hero-word{position:absolute;top:58px;left:0;right:0;text-align:center;font-size:clamp(130px,38vw,340px);color:var(--laterite);letter-spacing:.03em;opacity:.92;line-height:1}
+.hero .content{padding-bottom:150px;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:clamp(64px,17vw,104px)}
+.hero p{font-size:15px;line-height:1.5;max-width:330px}
+.hero-actions{display:flex;gap:10px;margin-top:6px}
+.hero-actions .btn{flex:1;padding:0 12px}
+
+/* Stats */
+.stats{position:relative;margin-top:-90px;padding:0 var(--pad) 72px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.stat .d{font-size:52px;line-height:1}
+.stat .d small{font-size:.5em}
+.stat .lbl{color:var(--cendre);margin-top:6px}
+
+/* Disciplines */
+.disciplines .bg{object-position:50% 50%}
+.disciplines .fade{background:linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 12%,rgba(10,10,10,0) 46%,rgba(10,10,10,.62) 64%,rgba(10,10,10,.9) 86%,#0A0A0A 100%)}
+.section-head{display:flex;flex-direction:column;gap:10px}
+.section-head h2{font-size:clamp(56px,14vw,96px)}
+.disc-list{margin-top:22px;display:grid}
+.disc{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid rgba(237,232,224,.14)}
+.disc .num{font-size:20px;color:var(--laterite);width:28px;flex:none}
+.disc h3{font-size:26px;font-weight:800;line-height:1}
+.disc p{display:none}
+
+/* Méthode */
+.methode .bg{object-position:50% 50%}
+.methode .fade{background:linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,.45) 22%,rgba(10,10,10,0) 38%,rgba(10,10,10,0) 55%,rgba(10,10,10,.65) 74%,#0A0A0A 97%)}
+.methode .content{position:static;padding:0}
+.methode .section-head{position:absolute;top:56px;left:var(--pad);right:var(--pad)}
+.steps{position:relative;padding:0 var(--pad) 64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{border-top:2px solid var(--laterite);padding-top:12px}
+.step .lbl{display:none}
+.step h3{font-size:21px;font-weight:800;line-height:1}
+.step p{margin-top:6px;font-size:13px;line-height:1.45}
+
+/* Abonnements */
+.tarifs-photo{position:relative;height:500px;overflow:hidden}
+.tarifs-photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tarifs-photo .fade{position:absolute;inset:0;background:linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 15%,rgba(10,10,10,0) 50%,#0A0A0A 100%)}
+.tarifs-photo .section-head{position:absolute;left:var(--pad);right:var(--pad);bottom:24px}
+.tarifs-intro{display:none}
+.plans{padding:16px var(--pad) 72px;display:grid;gap:14px}
+.plan{background:var(--charbon);padding:20px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px}
+.plan .lbl{color:var(--cendre)}
+.plan .price{font-size:40px;text-align:right;white-space:nowrap;grid-row:1 / span 2;grid-column:2}
+.plan .price span{display:block;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:10px;letter-spacing:.14em;color:var(--cendre);margin-top:4px}
+.plan p{font-size:13px;line-height:1.45;color:var(--cendre)}
+.plan .btn{display:none}
+.plan-featured{background:var(--laterite);color:var(--noir);display:flex;flex-direction:column;gap:12px;padding:22px 20px}
+.plan-featured .top{display:flex;justify-content:space-between;align-items:center}
+.plan-featured .lbl{color:var(--noir)}
+.plan-featured .badge{background:var(--noir);color:var(--laterite);padding:5px 8px}
+.plan-featured .price{font-size:56px;text-align:left}
+.plan-featured .price span{display:inline;white-space:nowrap;font-family:'Big Shoulders Display',sans-serif;font-size:20px;letter-spacing:0;color:var(--noir);margin:0}
+.plan-featured p{color:var(--noir);font-size:14px}
+.plan-featured .btn{display:inline-flex}
+.plan-featured .btn-dark{color:var(--os)}
+.plan-featured .btn-dark:hover{color:var(--laterite)}
+
+/* CTA final */
+.reserver{min-height:max(92svh,700px)}
+.reserver .bg{object-position:50% 45%}
+.reserver .fade{background:linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 14%,rgba(10,10,10,0) 46%,rgba(10,10,10,.62) 66%,rgba(10,10,10,.9) 88%,#0A0A0A 100%)}
+.reserver .content{display:flex;flex-direction:column;gap:18px;padding-bottom:56px}
+.reserver h2{font-size:clamp(64px,16vw,112px)}
+.reserver p{font-size:15px;line-height:1.5;max-width:520px}
+
+/* Footer */
+.footer{padding:24px var(--pad) 36px;display:flex;flex-direction:column;gap:36px}
+.footer-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.footer-info .lbl{color:var(--laterite);margin-bottom:8px}
+.footer-info p{font-size:14px;line-height:1.55}
+.footer-info a{text-decoration:none}
+.footer-info a:hover{color:var(--laterite)}
+.footer-info .follow{display:none}
+.footer-brand{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.footer-brand img{height:88px;width:auto}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.footer-links a{text-decoration:none}
+.footer-links a:hover{color:var(--laterite)}
+.credit{font-size:12px;line-height:1.6;color:var(--cendre)}
+
+.footer-top{display:flex;flex-direction:column;gap:36px}
+.footer-bottom{display:none}
+
+/* ---------- Desktop ---------- */
+@media (min-width:960px){
+  :root{--pad:64px}
+  .lbl{font-size:12px}
+  .header{height:88px}
+  .header .logo img{height:34px}
+  .nav{display:flex;gap:40px}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--laterite)}
+  .menu-btn,.mobile-nav{display:none !important}
+  .header-cta{display:inline-flex;height:46px;padding:0 22px}
+
+  .hero{min-height:max(100vh,860px)}
+  .hero .bg{object-position:50% 34%}
+  .hero .fade{background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,0) 14%,rgba(10,10,10,0) 52%,rgba(10,10,10,.65) 78%,#0A0A0A 100%)}
+  .hero-word{top:70px}
+  .hero .content{padding-bottom:72px;max-width:calc(560px + var(--pad))}
+  .hero p{font-size:17px;max-width:440px}
+  .hero-actions{flex:none}
+  .hero-actions .btn{flex:none;padding:0 28px;height:54px}
+  .stats{margin:-272px var(--pad) 0 auto;padding:0 0 72px;max-width:420px;gap:28px 48px}
+  .stat .d{font-size:56px}
+
+  .split{min-height:880px;justify-content:center}
+  .split > .bg{width:57%;left:auto;right:0}
+  .split.reverse > .bg{left:0;right:auto}
+  .disciplines .fade{background:linear-gradient(90deg,#0A0A0A 0%,rgba(10,10,10,.92) 38%,rgba(10,10,10,.3) 60%,rgba(10,10,10,0) 82%),linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 14%,rgba(10,10,10,0) 84%,#0A0A0A 100%)}
+  .disciplines .content{width:calc(640px + var(--pad));padding-bottom:0}
+  .disc-list{margin-top:40px;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+  .disc{display:block;border-top-color:rgba(237,232,224,.16);padding:18px 0 0}
+  .disc h3{font-size:30px;margin:6px 0 8px}
+  .disc p{display:block;font-size:14px;line-height:1.55;color:var(--cendre)}
+
+  .methode .fade{background:linear-gradient(270deg,#0A0A0A 0%,rgba(10,10,10,.92) 38%,rgba(10,10,10,.3) 60%,rgba(10,10,10,0) 82%),linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 14%,rgba(10,10,10,0) 84%,#0A0A0A 100%)}
+  .methode .content{position:relative;margin-left:auto;width:calc(560px + var(--pad));padding:0 var(--pad) 0 0;display:flex;flex-direction:column;gap:40px}
+  .methode .section-head{position:static}
+  .steps{padding:0;grid-template-columns:1fr;gap:26px}
+  .step{display:flex;gap:24px;padding-top:16px}
+  .step .lbl{display:block;color:var(--laterite);width:70px;padding-top:6px;flex:none}
+  .step h3{font-size:32px}
+  .step p{font-size:15px;line-height:1.5}
+
+  .tarifs{position:relative;padding:120px var(--pad);overflow:hidden}
+  .tarifs-photo{position:absolute;top:0;right:0;width:760px;height:620px}
+  .tarifs-photo .fade{background:linear-gradient(90deg,#0A0A0A 0%,rgba(10,10,10,.1) 45%,rgba(10,10,10,0) 100%),linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 22%,rgba(10,10,10,0) 55%,#0A0A0A 100%)}
+  .tarifs-photo .section-head{display:none}
+  .tarifs-intro{display:flex;position:relative;max-width:620px}
+  .tarifs-intro p{margin-top:4px;font-size:17px;line-height:1.55;max-width:440px}
+  .plans{position:relative;margin-top:200px;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .plan,.plan-featured{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:36px 32px}
+  .plan .price,.plan-featured .price{font-size:64px;text-align:left;grid-row:auto}
+  .plan .price span,.plan-featured .price span{display:inline;white-space:nowrap;font-family:'Big Shoulders Display',sans-serif;font-size:22px;letter-spacing:0;margin:0}
+  .plan p{font-size:15px;line-height:1.5;flex:1}
+  .plan .btn{display:inline-flex;border:1px solid rgba(237,232,224,.4);color:var(--os);height:50px}
+  .plan .btn:hover{border-color:var(--laterite);color:var(--laterite)}
+  .plan-featured .btn{border:0;color:var(--os)}
+  .plan-featured p{font-size:15px}
+
+  .reserver{min-height:820px}
+  .reserver .bg{object-position:50% 40%}
+  .reserver .fade{background:linear-gradient(180deg,#0A0A0A 0%,rgba(10,10,10,0) 16%,rgba(10,10,10,0) 50%,rgba(10,10,10,.68) 76%,#0A0A0A 100%)}
+  .reserver .content{align-items:center;text-align:center;gap:22px;padding-bottom:80px}
+  .reserver p{font-size:17px}
+  .reserver .btn{height:56px;padding:0 36px}
+
+  .footer{padding:56px var(--pad) 40px;gap:48px}
+  .footer-top{flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:48px}
+  .footer-info{grid-template-columns:repeat(3,minmax(0,200px));gap:48px}
+  .footer-info .follow{display:block}
+  .footer-info p{font-size:15px}
+  .footer-brand img{height:48px}
+  .footer-brand{align-items:flex-start}
+  .footer-brand .footer-links,.footer-brand .credit{display:none}
+  .footer-bottom{display:flex !important;justify-content:space-between;padding-top:24px;border-top:1px solid var(--acier)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo" aria-label="NAAM, accueil"><img src="assets/naam-logo.svg" alt="NAAM" width="120" height="34"></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#" class="lbl">Disciplines</a>
+    <a href="#" class="lbl">La méthode</a>
+    <a href="#" class="lbl">Abonnements</a>
+    <a href="#" class="lbl">Contact</a>
+  </nav>
+  <a href="#" class="btn btn-primary lbl header-cta">Séance d'essai</a>
+  <button class="menu-btn lbl" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu
+    <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke-width="2"><path d="M0 1h20M0 7h20M6 13h14"/></svg>
+  </button>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile">
+  <a href="#" class="d">Disciplines</a>
+  <a href="#" class="d">La méthode</a>
+  <a href="#" class="d">Abonnements</a>
+  <a href="#" class="d">Contact</a>
+  <a href="#" class="btn btn-primary lbl">Réserver ma séance d'essai</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="scene hero">
+    <img class="bg" src="assets/hero.jpg" alt="Athlète de dos en double biceps face au miroir" fetchpriority="high">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="hero-word d" aria-hidden="true">Naam</div>
+    <div class="content">
+      <span class="lbl accent">Salle de force · Ouagadougou</span>
+      <h1 class="d">Forgé à Ouaga<span class="accent">.</span></h1>
+      <p class="muted">Ça brûle ? C'est que ça avance. Ici, on ne lâche rien et on progresse ensemble.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary lbl">Séance d'essai</a>
+        <a href="#" class="btn btn-ghost lbl">Abonnements</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="NAAM en chiffres">
+    <div class="stat"><div class="d">600<small class="accent"> m²</small></div><div class="lbl">De fer et de plateaux</div></div>
+    <div class="stat"><div class="d">5h<span class="accent">/</span>22h</div><div class="lbl">Du lundi au samedi</div></div>
+    <div class="stat"><div class="d">12<span class="accent">+</span></div><div class="lbl">Coachs diplômés</div></div>
+    <div class="stat"><div class="d">1</div><div class="lbl">Règle : progresser</div></div>
+  </section>
+
+  <!-- DISCIPLINES -->
+  <section class="scene split disciplines">
+    <img class="bg" src="assets/disciplines.jpg" alt="Rowing barre en pronation" loading="lazy">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="content">
+      <div class="section-head">
+        <span class="lbl accent">01 · Disciplines</span>
+        <h2 class="d">Tout pour<br>soulever lourd</h2>
+      </div>
+      <div class="disc-list">
+        <div class="disc"><span class="num d">01</span><div><h3 class="d">Force &amp; Powerlifting</h3><p>Squat, développé couché, soulevé de terre. Programmation en cycles.</p></div></div>
+        <div class="disc"><span class="num d">02</span><div><h3 class="d">Musculation</h3><p>Prise de masse, sèche, volume. Machines et poids libres.</p></div></div>
+        <div class="disc"><span class="num d">03</span><div><h3 class="d">Conditioning</h3><p>Rameur, sled, circuits courts. Le cardio qui forge le mental.</p></div></div>
+        <div class="disc"><span class="num d">04</span><div><h3 class="d">Coaching privé</h3><p>Un coach, un plan, un suivi chaque semaine.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODE -->
+  <section class="scene split reverse methode">
+    <img class="bg" src="assets/methode.jpg" alt="Dos en plein effort, gros plan" loading="lazy">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="content">
+      <div class="section-head">
+        <span class="lbl accent">02 · La méthode NAAM</span>
+        <h2 class="d">Pas de hasard.<br><span class="accent">Un plan.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="lbl">Étape 1</span><div><h3 class="d">Évaluer</h3><p class="muted">Tests de force, mobilité et objectifs dès la première séance.</p></div></div>
+        <div class="step"><span class="lbl">Étape 2</span><div><h3 class="d">Programmer</h3><p class="muted">Un plan écrit pour toi, revu toutes les 4 semaines.</p></div></div>
+        <div class="step"><span class="lbl">Étape 3</span><div><h3 class="d">Progresser</h3><p class="muted">Charges notées, records suivis.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABONNEMENTS -->
+  <section class="tarifs">
+    <div class="tarifs-photo">
+      <img class="bg" src="assets/abonnements.jpg" alt="Tirage vertical à la poulie" loading="lazy">
+      <div class="fade" aria-hidden="true"></div>
+      <div class="section-head">
+        <span class="lbl accent">03 · Abonnements</span>
+        <h2 class="d">Choisis ton<br>engagement</h2>
+      </div>
+    </div>
+    <div class="section-head tarifs-intro">
+      <span class="lbl accent">03 · Abonnements</span>
+      <h2 class="d">Choisis ton<br>engagement</h2>
+      <p class="muted">Sans frais d'inscription. Ta première séance est offerte, quel que soit ton choix.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="lbl">Mensuel</span>
+        <div class="price d">15 000 <span>FCFA / mois</span></div>
+        <p>Accès libre 7j/7, vestiaires, une évaluation offerte.</p>
+        <a href="#" class="btn lbl">Choisir</a>
+      </div>
+      <div class="plan-featured">
+        <div class="top"><span class="lbl">Trimestriel</span><span class="lbl badge">Le plus choisi</span></div>
+        <div class="price d">40 000 <span>FCFA / 3 mois</span></div>
+        <p>Tout le mensuel, plus un programme écrit et un bilan chaque mois.</p>
+        <a href="#" class="btn btn-dark lbl">Je m'engage</a>
+      </div>
+      <div class="plan">
+        <span class="lbl">Annuel</span>
+        <div class="price d">140 000 <span>FCFA / an</span></div>
+        <p>Le meilleur prix, plus 4 séances de coaching privé incluses.</p>
+        <a href="#" class="btn lbl">Choisir</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="scene reserver">
+    <img class="bg" src="assets/reserver.jpg" alt="Rowing assis à la machine" loading="lazy">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="content">
+      <h2 class="d">Ta première séance<br>est <span class="accent">offerte.</span></h2>
+      <p class="muted">Le plus dur, c'est de venir. Après, on s'occupe du reste, et on ne s'arrête pas avant que ce soit fini.</p>
+      <a href="#" class="btn btn-primary lbl">Je réserve ma séance</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-info">
+      <div><div class="lbl">Adresse</div><p>Ouaga 2000<br>Ouagadougou, Burkina Faso</p></div>
+      <div><div class="lbl">Horaires</div><p>Lun-Sam 5h-22h<br>Dim 7h-13h</p></div>
+      <div class="follow"><div class="lbl">Suivre</div><p><a href="#">Instagram</a><br><a href="#">TikTok</a></p></div>
+    </div>
+    <div class="footer-brand">
+      <picture>
+        <source media="(min-width:960px)" srcset="assets/naam-logo.svg">
+        <img src="assets/naam-logo-stacked.svg" alt="NAAM">
+      </picture>
+      <nav class="footer-links" aria-label="Liens du pied de page">
+        <a href="#" class="lbl">Abonnements</a>
+        <a href="#" class="lbl">Contact</a>
+        <a href="#" class="lbl">Instagram</a>
+      </nav>
+      <p class="credit">Concept fictif · Design &amp; dev : Altis Digital</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="credit">Concept fictif · Design &amp; dev : Altis Digital</span>
+    <span class="lbl" style="color:var(--cendre)">Ne lâche rien</span>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('mobile-nav');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+</body>
+</html>
